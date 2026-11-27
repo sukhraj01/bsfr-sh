@@ -49,6 +49,10 @@ DEV entry; no Phase 1 number changed.
 | Final-evaluation deck `BSFR-SH_Final_Presentation.pptx` | done, 15 slides | light theme; "till mid-semester" (3 slides) + "after mid-semester" (gap map, A–G); no future-work slide by user request; speaker notes embedded |
 | Speaker script `BSFR-SH_Speaker_Notes.html` | done | ~17.5 min main script, ~22 min with extras; timer + per-slide pace |
 
+## Evaluation package (2026-10-08)
+
+`docs/evaluation/` holds the claim-to-evidence package (20 tables, `00_EXECUTIVE_EVALUATION.md`, `CORRECTIONS.md` with 14 corrections to `docs/FORENSIC_AUDIT.md`). Headline ML result still not reproduced; P0 follow-ups are X01-X06 in `18_NEXT_EXPERIMENTS.csv`; wording fixes pending in `17_ISSUE_REGISTER.csv` (MI-01/02/05/09/10). Not committed.
+
 ## Next task
 
 Update `docs/report/report.tex` with Phase 2 (P2-A..G, DEV-44..50) and correct l.478 ("H4 rules
@@ -65,6 +69,15 @@ Carried, lower priority: update the report with Phase 2 and fix l.478; remaining
 `verification/pbft_results.md`/DEVIATIONS; P2-D's untested counter (noise-added anchor points);
 why scaling hurts KNN at natural balance (P2-B); wire DEV-48 into Phase 1; screening false alarms
 on real (not synthetic) hospital files (P2-G); exact KNN bounds (M7-17); family-label gap (M7-16).
+
+First: act on the P0 experiments and wording fixes above. Otherwise none forced — M7-18 closed out clean, nothing pending. If a future session wants to act on open
+findings, in order of interest: (1) a stability-adjusted robustness metric (M7-17's own finding);
+(2) exact `k_nearest_neighbours` bounds (needs a bigger machine than the 8GB dev box); (3) the
+`FT_RW`/honeypot family-label gap (M7-16); (4) a coordination mechanism for federated-detection
+disagreement (M7-15); (5) the report's page-count gap (Q11 below); (6) *(new, low priority)* if
+ever revisited, M7-18's `MaxSeq>=2` liveness check would need either a much bigger machine (Ada's
+`cpu=40`/no-disk-quota headroom is the closest available) or a cheaper model-checking technique
+than exhaustive BFS — not attempted this session, see `pbft_results.md` limitations.
 
 ## Blockers
 

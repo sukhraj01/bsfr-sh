@@ -1602,3 +1602,34 @@ Part A: real Alg. 1 + pBFT `BC_DTBU` + Alg. 5. Part B: 60 files per type. Part C
 2026-11-12 | recovery/p2g-screen | ENTROPY level | false_alarm: text 0, dicom 0, jpeg 1.00, office 1.00; detect: full 1.00 all types; header_only/stripes on text 0.00 | measured | 20261112T152026Z-27a8cbee | naive check: misses partial encryption, flags all compressed files
 2026-11-12 | recovery/p2g-screen | FORMAT level | false_alarm 0 all types; detect full/header_only 1.00 all; stripes: text 1.00, dicom 1.00 (512 B) / 0.00 (64 B), jpeg 0.00, office 0.00 | measured | 20261112T152026Z-27a8cbee | header-preserving stripes beat it on compressed files and tiny stripes on DICOM
 2026-11-12 | recovery/p2g-screen | HISTORY level | false_alarm 0 all types (synthetic corpus); detect: text/dicom/jpeg 1.00 every style; office stripes 0.00 | measured | 20261112T152026Z-27a8cbee | write-once rule closes images; office docs remain open
+
+## Evaluation package (2026-10-08)
+
+`scripts/eval_ml_matrix.py` + `docs/evaluation/`. Independent re-implementation of the paper_mode cell reproduces the repo's published RF/DT/LR/KNN numbers exactly (seed 20260912). Full tables in `docs/evaluation/`.
+
+```
+2026-10-08 | eval/ml-grid | G1_grouped_noaddr RF, 20 seeds | acc=0.9412 [0.9388,0.9436] f1_bin=0.9679 f1_w=0.9361 FPR=0.4564 bal_acc=0.7645 | measured | 20261008T100000Z-evalpkg | docs/evaluation/04_ML_RESULTS.csv
+2026-10-08 | eval/ml-grid | G1_grouped_noaddr DT, 20 seeds | acc=0.9173 [0.9149,0.9198] f1_bin=0.9539 f1_w=0.9189 FPR=0.3703 bal_acc=0.7895 | measured | 20261008T100000Z-evalpkg | docs/evaluation/04_ML_RESULTS.csv
+2026-10-08 | eval/ml-grid | G2_random_noaddr RF, 20 seeds | acc=0.9475 [0.9470,0.9479] f1_bin=0.9714 f1_w=0.9417 FPR=0.4566 bal_acc=0.7679 | measured | 20261008T100000Z-evalpkg | docs/evaluation/04_ML_RESULTS.csv
+2026-10-08 | eval/ml-grid | G6_oversample_random_noaddr DT, 20 seeds | acc=0.9728 [0.9725,0.9731] f1_bin=0.9851 f1_w=0.9714 FPR=0.2351 bal_acc=0.8804 | measured | 20261008T100000Z-evalpkg | docs/evaluation/04_ML_RESULTS.csv
+2026-10-08 | eval/ml-grid | G7_oversample_grouped_noaddr DT, 20 seeds | acc=0.8708 [0.8667,0.8750] f1_bin=0.9246 f1_w=0.8872 FPR=0.2085 bal_acc=0.8356 | measured | 20261008T100000Z-evalpkg | docs/evaluation/04_ML_RESULTS.csv
+2026-10-08 | eval/ml-grid | G8_oversample_random_addrkept DT, 20 seeds | acc=0.9750 [0.9748,0.9753] f1_bin=0.9863 f1_w=0.9739 FPR=0.2160 bal_acc=0.8901 | measured | 20261008T100000Z-evalpkg | docs/evaluation/04_ML_RESULTS.csv
+2026-10-08 | eval/ml-grid | G11_grouped_yearonly DT, 20 seeds | acc=0.9188 [0.9157,0.9218] f1_bin=0.9564 f1_w=0.9003 FPR=0.7309 bal_acc=0.6300 | measured | 20261008T100000Z-evalpkg | docs/evaluation/04_ML_RESULTS.csv
+2026-10-08 | eval/ml-grid | G12_temporal_le2015_ge2016 RF, 20 seeds | acc=0.5586 [0.5462,0.5710] f1_bin=0.7014 f1_w=0.6568 FPR=0.5171 bal_acc=0.5241 | measured | 20261008T100000Z-evalpkg | docs/evaluation/04_ML_RESULTS.csv
+2026-10-08 | eval/ml-distribution | B_9010train_naturaltest RF, 3 seeds | acc=0.5362 recall=0.9905 prec=0.0091 FPR=0.4658 pr_auc=0.0587 | measured | 20261008T100000Z-evalpkg | docs/evaluation/04f_DISTRIBUTION_MATRIX.csv
+2026-10-08 | eval/ml-distribution | D_naturaltrain_naturaltest RF, 3 seeds | acc=0.9884 recall=0.2808 prec=0.7471 FPR=0.0014 pr_auc=0.4495 | measured | 20261008T100000Z-evalpkg | docs/evaluation/04f_DISTRIBUTION_MATRIX.csv
+2026-10-08 | eval/ml-distribution | D_naturaltrain_naturaltest DT, 3 seeds | acc=0.9826 recall=0.4169 prec=0.3948 FPR=0.0092 pr_auc=0.1757 | measured | 20261008T100000Z-evalpkg | docs/evaluation/04f_DISTRIBUTION_MATRIX.csv
+2026-10-08 | eval/transfer-recheck | ClaMP / MalbehavD ensemble, zero-shot | pred_pos=0/0 bal_acc=0.5000/0.5000 auroc=0.4358/0.3480 in_domain_rf_cv=0.840/0.919 | measured | 20261008T100000Z-evalpkg | docs/evaluation/raw/transfer_recheck.json
+2026-10-08 | eval/tlc-rerun | pbft_flaw5.cfg -simulate (new seed) | Agreement violated, 364628 states generated, 2s | measured | 20261008T100000Z-evalpkg | raw/tlc_flaw5_simulate_rerun.txt
+2026-10-08 | eval/tlc-rerun | pbft_control_f0.cfg Termination | no error; 4919485 generated, 1240200 distinct (identical to repo Run 3) | measured | 20261008T100000Z-evalpkg | raw/tlc_f0_control_rerun.txt
+2026-10-08 | eval/pytest | tests/ (unit+integration) | 1814 passed, 0 failed, 0 skipped | measured | 20261008T100000Z-evalpkg | raw/pytest_summary_note.txt
+```
+
+## Final master report verification pass (2026-10-08)
+
+```
+2026-10-08 | eval/confusion-audit | 66 files / 106 matrix blocks re-parsed and metrics recomputed independently | exact-seed blocks matching raw JSONL=106/106; summary-table discrepancies=1 convention (LR precision undefined=0 vs missing) | measured | 20261008T100000Z-evalpkg | docs/final/confusion_audit.csv
+2026-10-08 | eval/numbers-check | 52 headline numbers recomputed from raw rows | verified=52/52 | measured | 20261008T100000Z-evalpkg | docs/FINAL_NUMBERS_CHECK.csv
+2026-10-08 | eval/transfer-diag | ClaMP / MalbehavD ensemble score | spearman=-0.111/-0.264 same_direction_features=2of3/9of11 max_score=0.199/0.380 vs boundary~0.51 | measured | 20261008T100000Z-evalpkg | docs/final/transfer_diag.json
+2026-10-08 | eval/lofo-year-prior | RF recall vs year-prior (n=8 families) | spearman=0.881 (p~0.004, approximate) | measured | 20261008T100000Z-evalpkg | docs/final/lofo_year_prior.csv
+```
